@@ -18,6 +18,7 @@ const ICON_LOCKED_LAYOUT_KEY = "king-shabazz-locked-layout-v1";
 const ICON_LAYOUT_COOKIE_KEY = "king_shabazz_icon_layout_v1";
 const ICON_LAYOUT_WINDOW_NAME_PREFIX = "KING_SHABAZZ_LAYOUT::";
 const ICON_LAYOUT_HASH_PREFIX = "layout=";
+const ICON_LAYOUT_AUTHOR_DRAFT_KEY = "king-shabazz-layout-author-draft-v1";
 
 let iconDragState = null;
 let windowDragState = null;
@@ -25,27 +26,124 @@ let clickTimer = null;
 let nextWindowZ = 80;
 let windowSpawnOffset = 0;
 const homeIconLayout = new Map();
+// Authoritative home layout from user-arranged export.
 const DEFAULT_ICON_LAYOUT = {
-  BIOGRAPHY: { x: 16, y: 18 },
-  PLAYLIST: { x: 16, y: 98 },
-  "b45090df-c2c2-403d-b65a-51c953a71d37_1750118400.jpeg": { x: 16, y: 300 },
-  "522864e63bee2b73a5751f074098bfe9.jpg": { x: 16, y: 390 },
-  "IMG_9526.jpg": { x: 290, y: 130 },
-  "92de0f92b4d7f2ce9b17ec1f07e6b374.jpg": { x: 360, y: 100 },
-  "IMG_9525.jpg": { x: 720, y: 34 },
-  "7e9248b1d8c989ba82e6535396305028.jpg": { x: 800, y: 34 },
-  "cb622bbdf92359a3f06afb1683d1dc15.jpg": { x: 878, y: 34 },
-  "images.jpeg": { x: 958, y: 34 },
-  "4cd167b9-2ab2-4491-b2be-b57208e3f479_1757203200.jpeg": { x: 720, y: 114 },
-  "IMG_9524.jpg": { x: 800, y: 114 },
-  "dab8583d-cd6f-4309-84e1-3a8beaf892b7_1741910400.jpeg": { x: 878, y: 114 },
-  "fcdb7fbc-b45c-4e08-8ed3-ae7860ca1952_1752451200.jpeg": { x: 958, y: 114 },
-  "IMG_4177copy.jpg.webp": { x: 800, y: 186 },
-  "c49e5579a91fc32c666c2205f68e279c.jpg": { x: 878, y: 186 },
-  "d85d97867a0a610d72019a89eea56831.jpg": { x: 958, y: 186 },
-  "604cb377dfafe267c224163da61e08f9.jpg": { x: 878, y: 264 },
-  "IMG_9527.jpg": { x: 958, y: 264 },
+  BIOGRAPHY: { x: 16, y: 20 },
+  PLAYLIST: { x: 16, y: 142 },
+  "522864e63bee2b73a5751f074098bfe9.jpg": { x: 1514, y: 327 },
+  "604cb377dfafe267c224163da61e08f9.jpg": { x: 230, y: 725 },
+  "92de0f92b4d7f2ce9b17ec1f07e6b374.jpg": { x: 360, y: 232 },
+  "IMG_4177copy.jpg.webp": { x: 18, y: 460 },
+  "IMG_9524.jpg": { x: 1655, y: 48 },
+  "IMG_9525.jpg": { x: 1513, y: 48 },
+  "IMG_9526.jpg": { x: 248, y: 128 },
+  "IMG_9527.jpg": { x: 1788, y: 188 },
+  "b45090df-c2c2-403d-b65a-51c953a71d37_1750118400.jpeg": { x: 16, y: 301 },
+  "c49e5579a91fc32c666c2205f68e279c.jpg": { x: 1658, y: 191 },
+  "d85d97867a0a610d72019a89eea56831.jpg": { x: 1652, y: 471 },
+  "dab8583d-cd6f-4309-84e1-3a8beaf892b7_1741910400.jpeg": { x: 1656, y: 330 },
+  "images.jpeg": { x: 1788, y: 51 },
+  "4cd167b9-2ab2-4491-b2be-b57208e3f479_1757203200.jpeg": { x: 1177, y: 517 },
+  "7e9248b1d8c989ba82e6535396305028.jpg": { x: 1788, y: 326 },
+  "cb622bbdf92359a3f06afb1683d1dc15.jpg": { x: 1511, y: 190 },
+  "fcdb7fbc-b45c-4e08-8ed3-ae7860ca1952_1752451200.jpeg": { x: 1788, y: 473 },
 };
+
+function isLayoutAuthoringMode() {
+  try {
+    return new URLSearchParams(window.location.search).get("layout") === "author";
+  } catch (_e) {
+    return false;
+  }
+}
+
+function loadAuthorLayoutDraft() {
+  if (!isLayoutAuthoringMode()) return null;
+  try {
+    const raw = window.localStorage.getItem(ICON_LAYOUT_AUTHOR_DRAFT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    const normalized = normalizeSavedLayout(parsed);
+    if (normalized?.byName && Object.keys(normalized.byName).length > 0) return normalized;
+  } catch (_e) {
+    // ignore
+  }
+  return null;
+}
+
+function formatDefaultLayoutCode() {
+  const { byName } = exportCurrentLayout();
+  const keyToJs = (k) => (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k) ? k : JSON.stringify(k));
+  const body = icons
+    .map((icon) => {
+      const name = icon.dataset.name || "";
+      const pos = byName[name];
+      if (!pos) return null;
+      return `  ${keyToJs(name)}: { x: ${pos.x}, y: ${pos.y} }`;
+    })
+    .filter(Boolean);
+  return `// paste over DEFAULT_ICON_LAYOUT in script.js
+const DEFAULT_ICON_LAYOUT = {
+${body.join(",\n")},
+};`;
+}
+
+async function copyDefaultLayoutToClipboard() {
+  const text = formatDefaultLayoutCode();
+  try {
+    await navigator.clipboard.writeText(text);
+    window.alert("Copied. Replace the DEFAULT_ICON_LAYOUT block in script.js with the clipboard text.");
+  } catch (_e) {
+    window.prompt("Copy this text (Ctrl/Cmd+C):", text);
+  }
+}
+
+function initLayoutAuthoringUI() {
+  const bar = document.createElement("div");
+  bar.setAttribute("role", "status");
+  bar.setAttribute("aria-label", "Layout authoring");
+  bar.style.cssText =
+    "position:fixed;z-index:9999;left:12px;bottom:128px;max-width:min(92vw,360px);padding:10px 12px;font:12px/1.4 system-ui,-apple-system,sans-serif;cursor:default;border-radius:10px;border:1px solid #ccc;background:rgba(255,255,255,.95);box-shadow:0 6px 20px rgba(0,0,0,.12);";
+  bar.innerHTML = `<strong>Layout author mode</strong> — drag icons into place, then <strong>Shift+L</strong> or the button below to copy a ready-to-paste <code>DEFAULT_ICON_LAYOUT</code> block.`;
+  const row = document.createElement("div");
+  row.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.textContent = "Copy layout for script.js";
+  btn.style.cssText =
+    "padding:6px 10px;font:13px system-ui;cursor:pointer;border-radius:8px;border:1px solid #999;background:#f6f6f6;color:#000;";
+  btn.addEventListener("click", () => {
+    void copyDefaultLayoutToClipboard();
+  });
+  const reset = document.createElement("button");
+  reset.type = "button";
+  reset.textContent = "Load code default (clear draft)";
+  reset.title = "Removes the saved drag positions and re-applies DEFAULT_ICON_LAYOUT from the script file";
+  reset.style.cssText = btn.style.cssText;
+  reset.addEventListener("click", () => {
+    try {
+      window.localStorage.removeItem(ICON_LAYOUT_AUTHOR_DRAFT_KEY);
+    } catch (_e) {}
+    placeDefaultIcons();
+    captureHomeLayout();
+  });
+  row.appendChild(btn);
+  row.appendChild(reset);
+  bar.appendChild(row);
+  document.body.appendChild(bar);
+
+  window.addEventListener("keydown", (e) => {
+    if (e.shiftKey && (e.key === "l" || e.key === "L") && e.target && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) {
+      e.preventDefault();
+      void copyDefaultLayoutToClipboard();
+    }
+  });
+}
+
+if (typeof window !== "undefined") {
+  window.__copyDefaultIconLayout = copyDefaultLayoutToClipboard;
+  window.__formatDefaultLayoutCode = formatDefaultLayoutCode;
+}
 
 function isDesktopView() {
   return window.matchMedia("(min-width: 1101px)").matches;
@@ -62,7 +160,7 @@ function setClock() {
 }
 
 function placeDefaultIcons() {
-  applyLayout(loadLockedLayout());
+  applyLayout(buildDefaultLayout());
 }
 
 function captureHomeLayout() {
@@ -210,37 +308,43 @@ function buildDefaultLayout() {
   return { byName, byIndex };
 }
 
-function saveLockedLayout(layout) {
+function clearLegacyLayoutSources() {
   try {
-    window.localStorage.setItem(ICON_LOCKED_LAYOUT_KEY, JSON.stringify(layout));
+    window.localStorage.removeItem(ICON_LAYOUT_STORAGE_KEY);
   } catch (_error) {
     // Ignore.
   }
-}
-
-function loadLockedLayout() {
   try {
-    const raw = window.localStorage.getItem(ICON_LOCKED_LAYOUT_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      return normalizeSavedLayout(parsed);
+    window.sessionStorage.removeItem(ICON_LAYOUT_STORAGE_KEY);
+  } catch (_error) {
+    // Ignore.
+  }
+  try {
+    document.cookie = `${ICON_LAYOUT_COOKIE_KEY}=; max-age=0; path=/; SameSite=Lax`;
+  } catch (_error) {
+    // Ignore.
+  }
+  try {
+    window.localStorage.removeItem(ICON_LOCKED_LAYOUT_KEY);
+  } catch (_error) {
+    // Ignore.
+  }
+  try {
+    if (typeof window.name === "string" && window.name.startsWith(ICON_LAYOUT_WINDOW_NAME_PREFIX)) {
+      window.name = "";
     }
   } catch (_error) {
-    // Ignore and fallback.
+    // Ignore.
   }
-
-  const existing = loadSavedLayout();
-  const hasExisting =
-    (existing.byName && Object.keys(existing.byName).length > 0) ||
-    (Array.isArray(existing.byIndex) && existing.byIndex.length > 0);
-  if (hasExisting) {
-    saveLockedLayout(existing);
-    return existing;
+  try {
+    const hash = window.location.hash.startsWith("#") ? window.location.hash.slice(1) : window.location.hash;
+    if (hash.startsWith(ICON_LAYOUT_HASH_PREFIX)) {
+      const base = `${window.location.pathname}${window.location.search}`;
+      window.history.replaceState(null, "", base);
+    }
+  } catch (_error) {
+    // Ignore.
   }
-
-  const fallback = buildDefaultLayout();
-  saveLockedLayout(fallback);
-  return fallback;
 }
 
 function applyLayout(layout) {
@@ -289,6 +393,13 @@ function keepIconInBounds(icon) {
 function resetToHomepage() {
   clearSelection();
   document.querySelectorAll(".preview-window").forEach((winEl) => winEl.remove());
+  if (isLayoutAuthoringMode()) {
+    try {
+      window.localStorage.removeItem(ICON_LAYOUT_AUTHOR_DRAFT_KEY);
+    } catch (_e) {
+      // ignore
+    }
+  }
   placeDefaultIcons();
   captureHomeLayout();
   windowSpawnOffset = 0;
@@ -415,9 +526,17 @@ function onIconPointerMove(event) {
 function onIconPointerUp(event) {
   if (!iconDragState || event.pointerId !== iconDragState.pointerId) return;
   const icon = iconDragState.icon;
+  const moved = iconDragState.moved;
   icon.releasePointerCapture(event.pointerId);
   icon.classList.remove("dragging");
-  if (iconDragState.moved) keepIconInBounds(icon);
+  if (moved) keepIconInBounds(icon);
+  if (moved && isLayoutAuthoringMode()) {
+    try {
+      window.localStorage.setItem(ICON_LAYOUT_AUTHOR_DRAFT_KEY, JSON.stringify(exportCurrentLayout()));
+    } catch (_e) {
+      // ignore
+    }
+  }
   iconDragState = null;
 }
 
@@ -523,11 +642,11 @@ window.addEventListener("resize", () => {
 });
 
 window.addEventListener("beforeunload", () => {
-  // Intentionally do nothing: default layout is locked, not auto-updated.
+  // Intentionally do nothing: layout is always reset from DEFAULT_ICON_LAYOUT in script.
 });
 
 document.addEventListener("visibilitychange", () => {
-  // Intentionally do nothing: default layout is locked, not auto-updated.
+  // Intentionally do nothing.
 });
 
 if (dockInstagram) {
@@ -560,16 +679,23 @@ if (dockFinder) {
 
 setClock();
 if (clock) setInterval(setClock, 1000);
-placeDefaultIcons();
-captureHomeLayout();
-const initialLayout = loadLockedLayout();
-const hasInitialLayout =
-  (initialLayout.byName && Object.keys(initialLayout.byName).length > 0) ||
-  (Array.isArray(initialLayout.byIndex) && initialLayout.byIndex.length > 0);
-if (!hasInitialLayout) {
-  saveLockedLayout(buildDefaultLayout());
-}
-window.setTimeout(() => {
+clearLegacyLayoutSources();
+const authorDraft = loadAuthorLayoutDraft();
+if (authorDraft) {
+  applyLayout(authorDraft);
+} else {
   placeDefaultIcons();
+}
+captureHomeLayout();
+window.setTimeout(() => {
+  const d = loadAuthorLayoutDraft();
+  if (d) {
+    applyLayout(d);
+  } else {
+    placeDefaultIcons();
+  }
   captureHomeLayout();
 }, 150);
+if (isLayoutAuthoringMode()) {
+  initLayoutAuthoringUI();
+}
