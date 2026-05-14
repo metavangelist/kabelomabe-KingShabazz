@@ -3,134 +3,218 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KING SHABAZZ Desktop</title>
+    <title>PiousPleasueres Desktop</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <div id="bootOverlay" class="boot-overlay" role="status" aria-live="polite" aria-busy="true" aria-label="Starting up">
+      <div class="boot-overlay__panel">
+        <div class="boot-overlay__apple" aria-hidden="true">
+          <svg width="72" height="88" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+        <div class="boot-overlay__bar" aria-hidden="true">
+          <div id="bootProgressFill" class="boot-overlay__bar-fill"></div>
+        </div>
+      </div>
+    </div>
     <main class="desktop" id="desktop" aria-label="Desktop">
-      <section class="hero-title">
-        <h1>KING SHABAZZ™</h1>
-        <p>DIANE VERNIE</p>
-      </section>
 
       <section class="icon-layer" id="iconLayer" aria-label="Desktop icons">
-        <article class="desktop-icon folder" data-name="BIOGRAPHY">
+        <article class="desktop-icon folder" data-name="IMAGES">
           <button class="icon-hitbox" draggable="false">
             <span class="icon-art" aria-hidden="true">
               <img class="folder-icon-img" src="./folder-icon-macos.png.webp" alt="" />
             </span>
-            <span class="icon-label">BIOGRAPHY</span>
+            <span class="icon-label">IMAGES</span>
           </button>
         </article>
-        <article class="desktop-icon folder" data-name="PLAYLIST">
+        <article class="desktop-icon folder" data-name="PIOUSRADIO">
           <button class="icon-hitbox" draggable="false">
             <span class="icon-art" aria-hidden="true">
               <img class="folder-icon-img" src="./folder-icon-macos.png.webp" alt="" />
             </span>
-            <span class="icon-label">PLAYLIST</span>
+            <span class="icon-label">PIOUSRADIO</span>
           </button>
         </article>
-
-        <article class="desktop-icon image" data-name="522864e63bee2b73a5751f074098bfe9.jpg">
+        <article class="desktop-icon document" data-name="PitchDeck For Shelflife">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/522864e63bee2b73a5751f074098bfe9.jpg" alt="" /></span>
-            <span class="icon-label">522864e63bee2b73a5751f074098bfe9.jpg</span>
+            <span class="document-icon" aria-hidden="true">
+              <img src="./post-360412-0-09676400-1365986245.png" alt="" />
+            </span>
+            <span class="icon-label">PitchDeck For Shelflife</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="604cb377dfafe267c224163da61e08f9.jpg">
+        <article class="desktop-icon audio in-folder" data-folder="PIOUSRADIO" data-src="./RADIO/Alternatively%20Sounding%20Music%20%28Hosted%20by%20Alex%20James%29.m4a" data-name="Alternatively Sounding Music (Hosted by Alex James).m4a">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/604cb377dfafe267c224163da61e08f9.jpg" alt="" /></span>
-            <span class="icon-label">604cb377dfafe267c224163da61e08f9.jpg</span>
+            <span class="audio-file-icon" aria-hidden="true"></span>
+            <span class="icon-label">Alternatively Sounding Music (Hosted by Alex James).m4a</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="92de0f92b4d7f2ce9b17ec1f07e6b374.jpg">
+        <article class="desktop-icon audio in-folder" data-folder="PIOUSRADIO" data-src="./RADIO/Ghetto%20Dracula%20%28Hosted%20by%20Metavangelist%29.m4a" data-name="Ghetto Dracula (Hosted by Metavangelist).m4a">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/92de0f92b4d7f2ce9b17ec1f07e6b374.jpg" alt="" /></span>
-            <span class="icon-label">92de0f92b4d7f2ce9b17ec1f07e6b374.jpg</span>
+            <span class="audio-file-icon" aria-hidden="true"></span>
+            <span class="icon-label">Ghetto Dracula (Hosted by Metavangelist).m4a</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="IMG_4177copy.jpg.webp">
+        <article class="desktop-icon audio in-folder" data-folder="PIOUSRADIO" data-src="./RADIO/Hey%20There%21%20I%20Am%20Using%20WhatsApp%21%20%28Hosted%20by%20Metavangelist%29.m4a" data-name="Hey There! I Am Using WhatsApp! (Hosted by Metavangelist).m4a">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/IMG_4177copy.jpg.webp" alt="" /></span>
-            <span class="icon-label">IMG_4177copy.jpg.webp</span>
+            <span class="audio-file-icon" aria-hidden="true"></span>
+            <span class="icon-label">Hey There! I Am Using WhatsApp! (Hosted by Metavangelist).m4a</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="IMG_9524.jpg">
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="0C0450F9-683A-4588-8255-EC45CF3A92DA.JPG">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/IMG_9524.jpg" alt="" /></span>
-            <span class="icon-label">IMG_9524.jpg</span>
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/0C0450F9-683A-4588-8255-EC45CF3A92DA.JPG" alt="" /></span>
+            <span class="icon-label">0C0450F9-683A-4588-8255-EC45CF3A92DA.JPG</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="IMG_9525.jpg">
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="7352a4158047663.Y3JvcCwxMTk5LDkzOCwzNzQsMTQ.png">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/IMG_9525.jpg" alt="" /></span>
-            <span class="icon-label">IMG_9525.jpg</span>
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/7352a4158047663.Y3JvcCwxMTk5LDkzOCwzNzQsMTQ.png" alt="" /></span>
+            <span class="icon-label">7352a4158047663.Y3JvcCwxMTk5LDkzOCwzNzQsMTQ.png</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="IMG_9526.jpg">
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="Frank Ocean - Nikes (Music Video).mp4">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/IMG_9526.jpg" alt="" /></span>
-            <span class="icon-label">IMG_9526.jpg</span>
+            <span class="thumb"><video class="thumb-img" muted playsinline preload="metadata" src="./PPPMEDIA/Frank%20Ocean%20-%20Nikes%20%28Music%20Video%29.mp4" aria-label=""></video></span>
+            <span class="icon-label">Frank Ocean - Nikes (Music Video).mp4</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="IMG_9527.jpg">
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="IMG_9901.jpg">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/IMG_9527.jpg" alt="" /></span>
-            <span class="icon-label">IMG_9527.jpg</span>
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9901.jpg" alt="" /></span>
+            <span class="icon-label">IMG_9901.jpg</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="b45090df-c2c2-403d-b65a-51c953a71d37_1750118400.jpeg">
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="IMG_9903.jpg">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/b45090df-c2c2-403d-b65a-51c953a71d37_1750118400.jpeg" alt="" /></span>
-            <span class="icon-label">b45090df-c2c2-403d-b65a-51c953a71d37_1750118400.jpeg</span>
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9903.jpg" alt="" /></span>
+            <span class="icon-label">IMG_9903.jpg</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="c49e5579a91fc32c666c2205f68e279c.jpg">
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="IMG_9904.jpg">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/c49e5579a91fc32c666c2205f68e279c.jpg" alt="" /></span>
-            <span class="icon-label">c49e5579a91fc32c666c2205f68e279c.jpg</span>
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9904.jpg" alt="" /></span>
+            <span class="icon-label">IMG_9904.jpg</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="d85d97867a0a610d72019a89eea56831.jpg">
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="IMG_9906.jpg">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/d85d97867a0a610d72019a89eea56831.jpg" alt="" /></span>
-            <span class="icon-label">d85d97867a0a610d72019a89eea56831.jpg</span>
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9906.jpg" alt="" /></span>
+            <span class="icon-label">IMG_9906.jpg</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="dab8583d-cd6f-4309-84e1-3a8beaf892b7_1741910400.jpeg">
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="IMG_9907.jpg">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/dab8583d-cd6f-4309-84e1-3a8beaf892b7_1741910400.jpeg" alt="" /></span>
-            <span class="icon-label">dab8583d-cd6f-4309-84e1-3a8beaf892b7_1741910400.jpeg</span>
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9907.jpg" alt="" /></span>
+            <span class="icon-label">IMG_9907.jpg</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="images.jpeg">
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="IMG_9908.jpg">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/images.jpeg" alt="" /></span>
-            <span class="icon-label">images.jpeg</span>
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9908.jpg" alt="" /></span>
+            <span class="icon-label">IMG_9908.jpg</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="4cd167b9-2ab2-4491-b2be-b57208e3f479_1757203200.jpeg">
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="IMG_9909.jpg">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/4cd167b9-2ab2-4491-b2be-b57208e3f479_1757203200.jpeg" alt="" /></span>
-            <span class="icon-label">4cd167b9-2ab2-4491-b2be-b57208e3f479_1757203200.jpeg</span>
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9909.jpg" alt="" /></span>
+            <span class="icon-label">IMG_9909.jpg</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="7e9248b1d8c989ba82e6535396305028.jpg">
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="IMG_9910.jpg">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/7e9248b1d8c989ba82e6535396305028.jpg" alt="" /></span>
-            <span class="icon-label">7e9248b1d8c989ba82e6535396305028.jpg</span>
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9910.jpg" alt="" /></span>
+            <span class="icon-label">IMG_9910.jpg</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="cb622bbdf92359a3f06afb1683d1dc15.jpg">
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="IMG_9911.jpg">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/cb622bbdf92359a3f06afb1683d1dc15.jpg" alt="" /></span>
-            <span class="icon-label">cb622bbdf92359a3f06afb1683d1dc15.jpg</span>
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9911.jpg" alt="" /></span>
+            <span class="icon-label">IMG_9911.jpg</span>
           </button>
         </article>
-        <article class="desktop-icon image" data-name="fcdb7fbc-b45c-4e08-8ed3-ae7860ca1952_1752451200.jpeg">
+        <article class="desktop-icon image" data-name="IMG_9913.jpg">
           <button class="icon-hitbox" draggable="false">
-            <span class="thumb"><img class="thumb-img" src="./DP/fcdb7fbc-b45c-4e08-8ed3-ae7860ca1952_1752451200.jpeg" alt="" /></span>
-            <span class="icon-label">fcdb7fbc-b45c-4e08-8ed3-ae7860ca1952_1752451200.jpeg</span>
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9913.jpg" alt="" /></span>
+            <span class="icon-label">IMG_9913.jpg</span>
+          </button>
+        </article>
+        <article class="desktop-icon image" data-name="IMG_9914.jpg">
+          <button class="icon-hitbox" draggable="false">
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9914.jpg" alt="" /></span>
+            <span class="icon-label">IMG_9914.jpg</span>
+          </button>
+        </article>
+        <article class="desktop-icon image" data-name="IMG_9931.JPG">
+          <button class="icon-hitbox" draggable="false">
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9931.JPG" alt="" /></span>
+            <span class="icon-label">IMG_9931.JPG</span>
+          </button>
+        </article>
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="IMG_9943.jpg">
+          <button class="icon-hitbox" draggable="false">
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9943.jpg" alt="" /></span>
+            <span class="icon-label">IMG_9943.jpg</span>
+          </button>
+        </article>
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="IMG_9944.jpg">
+          <button class="icon-hitbox" draggable="false">
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/IMG_9944.jpg" alt="" /></span>
+            <span class="icon-label">IMG_9944.jpg</span>
+          </button>
+        </article>
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="ScreenRecording_05-12-2026 9-38-49 AM_1.mov">
+          <button class="icon-hitbox" draggable="false">
+            <span class="thumb"><video class="thumb-img" muted playsinline preload="metadata" src="./PPPMEDIA/ScreenRecording_05-12-2026%209-38-49%E2%80%AFAM_1.mov" aria-label=""></video></span>
+            <span class="icon-label">ScreenRecording_05-12-2026 9-38-49 AM_1.mov</span>
+          </button>
+        </article>
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="c0bc78e087487f9860dd84bd90865692.webp">
+          <button class="icon-hitbox" draggable="false">
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/c0bc78e087487f9860dd84bd90865692.webp" alt="" /></span>
+            <span class="icon-label">c0bc78e087487f9860dd84bd90865692.webp</span>
+          </button>
+        </article>
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="cbfcfb29b2cf00edb81784690f93e921.jpg">
+          <button class="icon-hitbox" draggable="false">
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/cbfcfb29b2cf00edb81784690f93e921.jpg" alt="" /></span>
+            <span class="icon-label">cbfcfb29b2cf00edb81784690f93e921.jpg</span>
+          </button>
+        </article>
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="fca275c6acf6a9b62386589cb3e40267.jpg">
+          <button class="icon-hitbox" draggable="false">
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/fca275c6acf6a9b62386589cb3e40267.jpg" alt="" /></span>
+            <span class="icon-label">fca275c6acf6a9b62386589cb3e40267.jpg</span>
+          </button>
+        </article>
+        <article class="desktop-icon image in-folder" data-folder="IMAGES" data-name="images-2.png">
+          <button class="icon-hitbox" draggable="false">
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/images-2.png" alt="" /></span>
+            <span class="icon-label">images-2.png</span>
+          </button>
+        </article>
+        <article class="desktop-icon image" data-name="3a8b6863876e4b0e4fa4c89e3498bfdd.jpg">
+          <button class="icon-hitbox" draggable="false">
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/3a8b6863876e4b0e4fa4c89e3498bfdd.jpg" alt="" /></span>
+            <span class="icon-label">3a8b6863876e4b0e4fa4c89e3498bfdd.jpg</span>
+          </button>
+        </article>
+        <article class="desktop-icon image" data-name="a025323857f57aa0890c736661a01135.jpg">
+          <button class="icon-hitbox" draggable="false">
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/a025323857f57aa0890c736661a01135.jpg" alt="" /></span>
+            <span class="icon-label">a025323857f57aa0890c736661a01135.jpg</span>
+          </button>
+        </article>
+        <article class="desktop-icon image" data-name="c41059a8bd4936ed5dcf629c70880d6e.jpg">
+          <button class="icon-hitbox" draggable="false">
+            <span class="thumb"><img class="thumb-img" src="./PPPMEDIA/c41059a8bd4936ed5dcf629c70880d6e.jpg" alt="" /></span>
+            <span class="icon-label">c41059a8bd4936ed5dcf629c70880d6e.jpg</span>
           </button>
         </article>
       </section>
@@ -143,22 +227,18 @@
           <button class="dock-item" id="dockInstagram" aria-label="Instagram">
             <img class="dock-icon-img" src="./Instagram_icon.png" alt="Instagram icon" />
           </button>
-          <button class="dock-item" aria-label="Gmail">
+          <button class="dock-item" id="dockGmail" aria-label="Gmail">
             <img class="dock-icon-img" src="./Gmail_icon_(2020).svg.png" alt="Gmail icon" />
           </button>
-          <button class="dock-item" aria-label="YouTube">
-            <img class="dock-icon-img" src="./youtube-flat-logo-png_seeklogo-291973.png" alt="YouTube icon" />
+          <button class="dock-item" id="dockNotes" aria-label="Notes">
+            <img class="dock-icon-img" src="./notes_macos_bigsur_icon_189901.png.webp" alt="Notes icon" />
           </button>
-          <button class="dock-item" id="dockNts" aria-label="NTS">
-            <img class="dock-icon-img nts-icon" src="./NTS_Radio_logo.svg.png" alt="NTS icon" />
+          <button class="dock-item" id="dockSpotify" aria-label="Spotify">
+            <img class="dock-icon-img spotify-icon" src="./spotify-icon-clean.png" alt="Spotify icon" />
           </button>
-          <button class="dock-item" id="dockSoundcloud" aria-label="SoundCloud">
-            <img
-              class="dock-icon-img soundcloud-icon"
-              src="./png-transparent-soundcloud-mobile-app-music-app-store-soundcloud-icon-text-orange-musician.png"
-              alt="SoundCloud icon"
-            />
-          </button>
+          <a class="dock-item" id="dockWikipedia" href="https://houseofpious.org" target="_blank" rel="noopener noreferrer" aria-label="House of Pious">
+            <img class="dock-icon-img wikipedia-icon" src="./Wikipedia-logo-v2-dock.png" alt="Wikipedia icon" />
+          </a>
         </nav>
       </section>
     </main>
