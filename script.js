@@ -36,9 +36,8 @@ const DEFAULT_ICON_LAYOUT = {
   "IMG_9913.jpg": { x: 375, y: 168 },
   "IMG_9914.jpg": { x: 658, y: 248 },
   "IMG_9931.JPG": { x: 782, y: 258 },
-  "3a8b6863876e4b0e4fa4c89e3498bfdd.jpg": { x: 286, y: 42 },
-  "a025323857f57aa0890c736661a01135.jpg": { x: 650, y: 54 },
-  "c41059a8bd4936ed5dcf629c70880d6e.jpg": { x: 1014, y: 74 },
+  "a025323857f57aa0890c736661a01135.jpg": { x: 485, y: 86 },
+  "c0bc78e087487f9860dd84bd90865692.webp": { x: 890, y: 168 },
 };
 const DEFAULT_ICON_MIN_GAP_X = 96;
 const DEFAULT_ICON_MIN_GAP_Y = 88;
@@ -457,8 +456,8 @@ function resolveDefaultIconOverlap(pos, placed) {
 function buildDefaultLayout() {
   const byName = {};
   const byIndex = [];
-  const placed = [];
   let mediaIdx = 0;
+  const placed = [];
   icons.forEach((icon, index) => {
     const name = icon.dataset.name || "";
     let pos = DEFAULT_ICON_LAYOUT[name];
@@ -470,10 +469,6 @@ function buildDefaultLayout() {
         y: MENU_HEIGHT + EDGE_PADDING + row * GRID_Y,
       };
       mediaIdx += 1;
-    }
-    if (!icon.classList.contains("in-folder")) {
-      pos = resolveDefaultIconOverlap(pos, placed);
-      placed.push(pos);
     }
     byName[name] = pos;
     byIndex[index] = pos;
@@ -635,6 +630,11 @@ function toggleFullscreen(winEl) {
   winEl.style.width = winEl.dataset.prevWidth || "";
   winEl.style.height = winEl.dataset.prevHeight || "";
   bringWindowToFront(winEl);
+}
+
+function isVideoSrc(src) {
+  if (!src) return false;
+  return /\.(mp4|mov|m4v|webm)(\?|#|$)/i.test(src);
 }
 
 function attachWindowControls(winEl) {
@@ -829,7 +829,7 @@ function createDocumentWindow(name) {
       <div class="document-page" contenteditable="true" aria-label="${name} document text">
         <img class="document-logo" src="./PPPMEDIA/LADYPIOUS.png" alt="" />
         <h1>WELCOME</h1>
-        <p>THE IMPERSONAL COMPUTER<br>A digital zine by HOUSE OF PIOUS in partnership with Pleasures and Shelflife.</p>
+        <p>THE IMPERSONAL COMPUTER<br>A digital zine by HOUSE OF PIOUS in partnership with PLEASURES and Shelflife.</p>
         <p>This demo is a limited prototype built to demonstrate the concept through a functional macOS inspired environment rather than a traditional pitch deck.</p>
         <p>The final project would exist as an interactive digital zine disguised as a Mac desktop operating system.</p>
         <h1>WHAT IS THIS?</h1>
@@ -840,23 +840,44 @@ function createDocumentWindow(name) {
         <h1>THE IDEA</h1>
         <p>Before personalised feeds, computers were often shared cultural spaces. Family desktops. Internet cafés. School computer labs. Friends showing each other music, images, videos and strange corners of the internet.</p>
         <p>Discovery happened through curation, recommendation and exploration rather than algorithms. The Impersonal Computer is an attempt to recreate that feeling in person and online through the familiar language of a Mac desktop environment.</p>
-        <p>HOUSE OF PIOUS has previously explored similar ideas through digital zines and online cultural projects, including Second Life on houseofpious.org (click Wikipedia icon on dock-bar to explore)</p>
+        <p>HOUSE OF PIOUS has previously explored similar ideas through digital zines and online cultural projects, including Second Life on houseofpious.org (click Wikipedia icon on dock-bar to explore).</p>
         <h1>PHYSICAL ACTIVATION</h1>
-        <p>The project is envisioned as both a digital cultural object and a physical launch experience.</p>
-        <p>The installation would place one or more computers within the Shelflife space connected to projectors displaying the live desktop onto the surrounding walls, allowing the wider room to experience the zine collectively in real time.</p>
-        <p>The zine itself would launch with a curated selection of pre existing content assembled by the HOUSE OF PIOUS team, including mixes, photography, texts, archives and other digital artefacts. Alongside this, creatives and visitors attending the launch would also be able to upload their own original content directly onto the shared computer environment during the event.</p>
-        <p>Potential elements include:</p>
+        <p>The Impersonal Computer is envisioned not only as a digital zine, but as a temporary physical cultural space.</p>
+        <p>The launch installation would place one or more computers within the Shelflife environment connected to live projectors displaying the desktop experience across the surrounding walls in real time. Visitors would be able to navigate the zine directly while the wider room collectively experiences the digital space simultaneously.</p>
+        <p>The project would initially launch with a curated archive assembled by HOUSE OF PIOUS including:</p>
+        <ul>
+          <li>mixes</li>
+          <li>photography</li>
+          <li>video</li>
+          <li>written pieces</li>
+          <li>interviews and conversations</li>
+          <li>internet culture archives</li>
+          <li>found digital material</li>
+          <li>experimental interactive media</li>
+        </ul>
+        <p>Alongside the curated material, visitors attending the launch would also be able to upload original content directly into the shared desktop environment during the event itself, allowing the zine to evolve collaboratively in real time.</p>
+        <p>The installation is imagined somewhere between:</p>
+        <ul>
+          <li>a shared family computer</li>
+          <li>an internet café</li>
+          <li>a digital archive</li>
+          <li>a listening session</li>
+          <li>a gallery installation</li>
+          <li>and an online publication</li>
+        </ul>
+        <p>Potential programming could include:</p>
         <ul>
           <li>launch event at Shelflife</li>
-          <li>live interactive demo of the zine</li>
+          <li>live interactive zine demonstrations</li>
+          <li>projection based installation design</li>
+          <li>collaborative uploads and audience participation</li>
           <li>music programming</li>
-          <li>installation design</li>
-          <li>live uploads and collaborative participation</li>
-          <li>a larger DJ focused follow up event at another venue such as One Park</li>
+          <li>contributor uploaded content and digital submissions</li>
+          <li>post event online archival rollout</li>
+          <li>a club and DJ focused follow up event at a second venue such as One Park, translating the project into a more nightlife oriented setting</li>
         </ul>
-        <p>Ideally the Shelflife launch would take place on a First Thursday, followed by a more music and party focused event on the Friday or Saturday afterwards.</p>
-        <p>The launch would function almost like a shared computer or internet café environment where people collectively contribute to and shape the digital space together.</p>
-        <p>The goal is to create something culturally meaningful that exists beyond retail alone.</p>
+        <p>Ideally the Shelflife launch would take place on a First Thursday, followed by the club focused event on the Friday or Saturday afterwards.</p>
+        <p>The intention is to create something that exists beyond a traditional retail activation or marketing campaign:<br>part installation, part publication, part archive and part social experience.</p>
         <p>THE IMPERSONAL COMPUTER<br>by PLEASURES x HOUSE OF PIOUS</p>
         <p>A finite internet object.</p>
       </div>
@@ -1107,14 +1128,6 @@ function onDesktopClick(event) {
     if (clickTimer) {
       window.clearTimeout(clickTimer);
       clickTimer = null;
-      if (icon.classList.contains("folder")) {
-        createFolderWindow(icon.dataset.name || "Folder");
-        return;
-      }
-      if (icon.classList.contains("document")) {
-        createDocumentWindow(icon.dataset.name || "Document");
-        return;
-      }
       const thumb = icon.querySelector(".thumb-img");
       if (thumb) {
         const src = thumb.getAttribute("src") || thumb.currentSrc || "";
